@@ -1,13 +1,12 @@
 ﻿# Results Notes
 
-The CSV files in this folder are public-safe summaries staged from the archived private workspace.
+The tables in this folder are intentionally compact.
 
-Included:
+Their role is to support the workflow discussion, not to dominate it.
 
-- `baseline_metrics.csv`
-- `freo_conservative_metrics.csv`
-- `audited_summary.csv`
+Use them to answer two questions:
 
-Excluded:
+- does the baseline workflow behave credibly?
+- does the FREO branch improve the archived validation summary?
 
-- aggressive FREO metrics, because the archived export path needs a cleanup pass before those tables should be used in public-facing claims.
+For this repository, the functions and the methodological structure matter more than an exhaustive metrics dump.

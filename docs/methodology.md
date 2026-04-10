@@ -1,42 +1,106 @@
 ﻿# Methodology Overview
 
-## Project framing
+## What this document is for
 
-The original workspace was built as a research workflow, not as a public repository. It mixed scripts, heavy rasters, generated plots, and local path assumptions in a single directory. This case study reorganizes the sharable part of that work into a cleaner public narrative.
+This repository should be read as a methodological workflow, not just as a site-specific experiment.
 
-## Core pipeline
+The point is not only that a bathymetry estimate was produced. The point is that the workflow was structured into explicit reasoning steps that can be inspected:
 
-### 1. Reflectance preparation
+- which predictors are constructed,
+- why they are compared,
+- where the spatial preprocessing branch enters,
+- how calibration is separated from validation,
+- how uncertainty is described in a way that remains interpretable.
 
-The workflow starts from PlanetScope multispectral imagery and converts digital numbers to reflectance using image metadata. The original code supports top-of-atmosphere conversion and an image-specific correction step that estimates a bottom-of-atmosphere product.
+## Core logic
 
-### 2. Candidate feature design
+The workflow can be summarized as:
 
-Several shallow-water optical predictors are tested. The archived workflow compares:
+1. prepare reflectance data,
+2. derive candidate optical predictors,
+3. transform predictors into a calibration-friendly space,
+4. fit models against a depth reference,
+5. validate on held-out data,
+6. inspect uncertainty with more structure than a single summary metric.
 
-- one band, one date,
-- two bands, one date,
-- one band, two dates,
-- two bands, two dates.
+## Reflectance preparation
 
-This creates a compact comparison between spectral complexity and temporal aggregation.
+The starting point is multispectral imagery. Digital numbers are converted to reflectance using metadata-driven coefficients. The archived workflow also includes an image-specific atmospheric correction step that produces a corrected reflectance product used downstream.
 
-### 3. Calibration against multibeam
+The important methodological point is not the file conversion itself. It is the discipline of treating reflectance preparation as a defined stage rather than mixing it directly into model fitting.
 
-The bathymetry model is calibrated against a private multibeam reference over a restricted analysis mask. The baseline workflow applies a log transform to the reflectance-derived predictors and fits linear models against sampled multibeam pixels.
+## Candidate predictor design
 
-### 4. Validation
+The workflow deliberately keeps the candidate space small and readable.
 
-A separate random seed is used for held-out validation points. Reported metrics include:
+It compares four compact predictor configurations:
 
-- coefficient of determination (R2),
-- root mean squared error (RMSE),
-- mean absolute error (MAE).
+- one band and one date,
+- two bands and one date,
+- one band and two dates,
+- two bands and two dates.
 
-### 5. FREO branch
+This design is useful because it tests two distinct questions at the same time:
 
-The FREO branch applies focal-extrema logic to selected bands, then uses mask-and-fill operations to generate conservative and aggressive alternatives before calibration. This branch is the most distinctive part of the project because it moves beyond straightforward feature stacking and introduces a structured raster filtering idea.
+- does adding spectral information help?
+- does adding temporal aggregation help?
 
-## Public summary policy
+That gives a small but interpretable comparison grid instead of an arbitrary stack of features.
 
-Only the baseline and conservative FREO results are treated as audited in this repository. The archived aggressive branch remains available in the private workspace, but it should not be promoted publicly until its metric export path is cleaned and rechecked.
+## Calibration logic
+
+Once the candidate predictors are built, the workflow samples calibration pixels from the reference depth domain and fits compact regression relationships after transformation.
+
+The design principle here is that calibration should be easy to explain:
+
+- select pixels,
+- fit the predictor-to-depth relationship,
+- propagate it back over the full raster domain,
+- compare branches under the same downstream logic.
+
+## Validation logic
+
+Validation is kept separate from calibration through independent sampling. That matters because it preserves the meaning of the reported scores.
+
+The standard summary metrics remain useful:
+
+- R2,
+- RMSE,
+- MAE.
+
+But in this repository they are not the whole story.
+
+## Structured uncertainty
+
+The function `ci_band_depth_linear` extends the validation step by fitting residual envelopes across depth.
+
+That changes the interpretation of model quality in an important way:
+
+- not only how wrong the model is on average,
+- but also how uncertainty behaves across the depth range.
+
+This is one of the strongest conceptual pieces in the repository because it turns validation into a profile rather than a single number.
+
+## FREO as a workflow branch
+
+The most distinctive part of the repository is the FREO branch.
+
+Instead of treating the input raster as fixed, it introduces a spatial preprocessing hypothesis:
+
+1. identify focal extrema behaviour,
+2. convert that behaviour into masks,
+3. refill targeted cells iteratively,
+4. rebuild the same type of optical predictors,
+5. evaluate them under the same calibration and validation framework.
+
+That is a better research structure than simply trying many unrelated variants, because the branch isolates a specific spatial idea while keeping the rest of the workflow comparable.
+
+## Why the project is worth showing
+
+The strongest public-facing message is not that one specific site was processed.
+
+The stronger message is:
+
+- a domain problem was decomposed into reusable functions,
+- alternative preprocessing ideas were made comparable,
+- the workflow exposes reasoning rather than hiding it inside one large script.

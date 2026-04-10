@@ -1,87 +1,130 @@
-﻿# Sciacca Optical Bathymetry Case Study
+﻿# Sciacca Optical Bathymetry Workflow
 
-A public-safe geospatial case study on shallow-water satellite-derived bathymetry near Sciacca, Sicily.
+This repository presents a function-driven workflow for shallow-water optical bathymetry using multispectral imagery, calibration logic, and validation-oriented reasoning.
 
-This repository was carved out of a much larger private research workspace. It is intentionally selective: it keeps the reasoning, the strongest figures, audited metrics, and cleaned method code, while excluding restricted multibeam bathymetry and heavy georeferenced rasters.
+The project originates from a specific study area near Sciacca, Sicily, but the public value of the repository is not the site itself. The real value is the workflow design:
 
-## Release position
+- how reflectance predictors are built,
+- how candidate transformations are compared,
+- how calibration and validation are separated,
+- how raster filtering ideas are turned into reusable functions,
+- how uncertainty is summarized in a way that is more informative than a single metric alone.
 
-A smaller subset of the original data is not automatically safe to publish.
+## What this repository is really about
 
-A subset is publishable only if both conditions are true:
+The guiding question is simple:
 
-1. you have the right to redistribute it, and
-2. it does not expose or allow practical reconstruction of restricted survey content.
+How do you turn a remote-sensing experiment into a workflow that can be explained, inspected, and reused?
 
-For that reason, this repository does **not** rely on a real public subset of the original multibeam or raster stack. Instead, it ships a synthetic demo dataset for code walkthroughs and keeps the real study inputs out of the public release.
+This repository answers that by focusing on functions and reasoning rather than on a long sequence of opaque scripts.
 
-## What this repository shows
+The workflow is organized as a clear chain:
 
-- a compact bathymetry-estimation workflow narrative,
-- selected portfolio-grade figures,
-- audited summary metrics from the archived workspace,
-- cleaned R implementations of the most distinctive method components,
-- a synthetic toy dataset for local demos without private dependencies.
+1. prepare reflectance inputs,
+2. define optical predictors,
+3. calibrate against a depth reference,
+4. validate on held-out samples,
+5. inspect uncertainty,
+6. test an alternative preprocessing branch based on focal-extrema masks and iterative fill operations.
 
-## Workflow summary
+## Main functions
 
-1. Convert PlanetScope digital numbers to top-of-atmosphere reflectance.
-2. Derive bottom-of-atmosphere reflectance through an image-specific correction workflow.
-3. Build candidate reflectance features for shallow-water bathymetry estimation.
-4. Calibrate optical depth estimates against a private multibeam reference over a sand-only mask.
-5. Validate against held-out multibeam pixels and compare feature combinations.
-6. Explore a FREO branch that uses focal extrema masks and iterative fill operations before calibration.
+### `ci_band_depth_linear`
 
-## Audited findings
+File: `src/confidence_band.R`
 
-The public-facing summary below includes only results that can be traced cleanly to archived metric exports.
+Purpose:
+- build depth-dependent residual envelopes,
+- summarize model behaviour beyond RMSE alone,
+- estimate bias, slope, and confidence-band width as functions of depth.
 
-| Variant | Best configuration | R2 | RMSE (m) | MAE (m) |
-| --- | --- | ---: | ---: | ---: |
-| Baseline pipeline | Two-Band \| Two-Date | 0.946 | 0.863 | 0.680 |
-| FREO conservative | Two-Band \| Two-Date | 0.950 | 0.830 | 0.654 |
+Why it matters:
+- it turns validation into a structured diagnostic stage instead of a single score.
 
-The aggressive FREO branch is intentionally excluded from the main claims in this repository because its archived metric export path still needs a cleanup pass.
+### `moving_window_extrema`
 
-## Figures
+File: `src/freo_mask_extrema.R`
 
-Reflectance behaviour against multibeam depth:
+Purpose:
+- scan raster layers with a moving window,
+- count how often a pixel behaves as a local minimum or maximum,
+- convert a spatial heuristic into a reusable raster operator.
 
-![Reflectance vs multibeam](figures/reflectance_vs_multibeam.png)
+Why it matters:
+- this is the most distinctive function in the repository because it adds a spatial decision layer rather than only another regression step.
 
-Baseline validation:
+### `mask_fill`
 
-![Baseline validation](figures/validation_baseline.png)
+File: `src/freo_mask_fill.R`
 
-FREO conservative validation:
+Purpose:
+- apply conservative or aggressive replacement masks,
+- iteratively refill targeted cells using neighbour means,
+- generate alternative filtered inputs for downstream calibration.
 
-![FREO conservative validation](figures/validation_freo_conservative.png)
+Why it matters:
+- it turns the extrema logic into a genuine workflow branch that can be compared empirically.
 
-## Demo data
+## Workflow architecture
 
-The folder `data/demo/` contains a synthetic validation dataset that mimics the structure of optical-vs-reference depth pairs without exposing real survey data.
+The workflow can be read as four stacked layers:
 
-Quick local check from the repository root:
+1. signal preparation,
+2. feature design,
+3. calibration and validation,
+4. workflow branching.
+
+The baseline branch compares compact optical predictors built from one-band vs two-band and one-date vs two-date combinations.
+
+The FREO branch adds a preprocessing hypothesis: detect focal extrema, build masks, refill selected cells, and then push the derived layers through the same calibration and validation logic. That makes branch comparisons easier to interpret because the downstream evaluation remains aligned.
+
+## Why this is worth showing
+
+Many geospatial repositories publish either raw scripts or polished figures with too little explanation between them. This project is stronger when presented as a reasoning system:
+
+- a set of explicit transformations,
+- a compact comparison of competing hypotheses,
+- a validation routine,
+- and a small number of reusable functions that carry the distinctive part of the workflow.
+
+That is the angle this repository emphasizes.
+
+## Results, kept compact
+
+The detailed summary tables live in `results/`, but they are intentionally secondary to the function and workflow design.
+
+Two high-level observations are enough on the front page:
+
+- the baseline workflow already performs strongly,
+- the conservative FREO branch improves the best archived validation scores.
+
+## Documentation map
+
+Start here if you want the technical logic quickly:
+
+- `docs/function-index.md`
+- `docs/workflow-architecture.md`
+- `docs/methodology.md`
+- `src/`
+
+## Demo
+
+A small synthetic validation dataset is included for local checks:
+
+- `data/demo/synthetic_validation_pairs.csv`
+- `scripts/demo_confidence_band.R`
+
+Run from the repository root:
 
 ```r
 source("scripts/demo_confidence_band.R")
 ```
 
-## Repository layout
+## Repository structure
 
-- `docs/`: methodology, governance notes, and release policy.
-- `figures/`: public-safe portfolio figures.
-- `results/`: audited summary tables derived from archived outputs.
-- `src/`: cleaned R implementations of the most distinctive method components.
-- `scripts/`: local maintenance and demo scripts.
-- `data/demo/`: synthetic example data.
-- `data/private/`: placeholder for non-public local experiments only.
-
-## What is intentionally not included
-
-- Raw PlanetScope rasters.
-- Private multibeam bathymetry.
-- Full georeferenced intermediate products.
-- Full end-to-end reproducibility for the original study area.
-
-That omission is deliberate. This is a public case study, not a raw data release.
+- `src/`: cleaned workflow functions
+- `docs/`: theory, architecture, and function notes
+- `results/`: compact summary tables
+- `data/demo/`: synthetic example data
+- `scripts/`: simple local entry points
+- `figures/`: supporting visuals
