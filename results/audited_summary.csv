@@ -1,0 +1,3 @@
+﻿variant,best_configuration,R2,RMSE_m,MAE_m,notes
+Baseline pipeline,Two-Band | Two-Date,0.946354244302157,0.863305426897894,0.680402156591415,Audited from archived baseline export
+FREO conservative,Two-Band | Two-Date,0.950398638558793,0.830125176789208,0.65444434397459,Audited from archived conservative export

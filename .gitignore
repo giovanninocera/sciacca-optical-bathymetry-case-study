@@ -1,0 +1,17 @@
+﻿.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.DS_Store
+Thumbs.db
+
+data/private/*
+!data/private/.gitkeep
+data/raw/
+tmp/
+
+*.tif
+*.tiff
+*.grd
+*.gri
+*.aux.xml
