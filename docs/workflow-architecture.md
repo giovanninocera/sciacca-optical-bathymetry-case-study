@@ -10,7 +10,7 @@ The central design choice is to keep the downstream evaluation stable while vary
 
 The baseline branch follows a compact optical bathymetry workflow:
 
-1. prepare reflectance layers,
+1. start from BOA reflectance layers,
 2. derive a small set of candidate predictors,
 3. transform the predictors,
 4. calibrate against a reference depth source,

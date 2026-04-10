@@ -16,18 +16,25 @@ The point is not only that a bathymetry estimate was produced. The point is that
 
 The workflow can be summarized as:
 
-1. prepare reflectance data,
+1. start from BOA reflectance data,
 2. derive candidate optical predictors,
 3. transform predictors into a calibration-friendly space,
 4. fit models against a depth reference,
 5. validate on held-out data,
 6. inspect uncertainty with more structure than a single summary metric.
 
-## Reflectance preparation
+## Input assumption
 
-The starting point is multispectral imagery. Digital numbers are converted to reflectance using metadata-driven coefficients. The archived workflow also includes an image-specific atmospheric correction step that produces a corrected reflectance product used downstream.
+The public-facing workflow starts from multispectral layers that are already available in bottom-of-atmosphere reflectance form.
 
-The important methodological point is not the file conversion itself. It is the discipline of treating reflectance preparation as a defined stage rather than mixing it directly into model fitting.
+This repository does not focus on upstream conversion steps such as digital-number scaling, top-of-atmosphere conversion, or atmospheric-correction internals. Those steps are intentionally outside scope here.
+
+The methodological focus starts one step later:
+
+- given BOA reflectance layers,
+- which optical predictors are worth building,
+- how should they be compared,
+- and how should their performance and uncertainty be evaluated?
 
 ## Candidate predictor design
 

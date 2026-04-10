@@ -20,7 +20,7 @@ This repository answers that by focusing on functions and reasoning rather than 
 
 The workflow is organized as a clear chain:
 
-1. prepare reflectance inputs,
+1. start from BOA reflectance layers,
 2. define optical predictors,
 3. calibrate against a depth reference,
 4. validate on held-out samples,
