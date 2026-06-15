@@ -1,4 +1,10 @@
-﻿* text=auto
+* text=auto
+.gitattributes text eol=lf
+.gitignore text eol=lf
+LICENSE text eol=lf
+CITATION.cff text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
 *.png binary
 *.csv text eol=lf
 *.R text eol=lf

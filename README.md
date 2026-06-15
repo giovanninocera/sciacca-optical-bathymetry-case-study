@@ -1,130 +1,159 @@
-﻿# Sciacca Optical Bathymetry Workflow
+# Sciacca Optical Bathymetry Workflow
 
-This repository presents a function-driven workflow for shallow-water optical bathymetry using multispectral imagery, calibration logic, and validation-oriented reasoning.
+![R workflow](https://img.shields.io/badge/R-workflow-276DC3)
+![Remote sensing](https://img.shields.io/badge/domain-remote%20sensing-0E7C61)
+![License: MIT](https://img.shields.io/badge/license-MIT-black)
+![Demo data](https://img.shields.io/badge/data-synthetic%20demo-lightgrey)
 
-The project originates from a specific study area near Sciacca, Sicily, but the public value of the repository is not the site itself. The real value is the workflow design:
+Function-driven companion repository for a satellite-derived bathymetry study in the Gulf of Sciacca, Sicily.
 
-- how reflectance predictors are built,
-- how candidate transformations are compared,
-- how calibration and validation are separated,
-- how raster filtering ideas are turned into reusable functions,
-- how uncertainty is summarized in a way that is more informative than a single metric alone.
+This project is linked to the published article:
 
-## What this repository is really about
+> Nocera, G. A.; Lo Presti, V.; Sulli, A.; Maltese, A. (2026). "Improving the Accuracy of Optical Satellite-Derived Bathymetry Through High Spatial, Spectral, and Temporal Resolutions." Remote Sensing, 18(2), 270. https://doi.org/10.3390/rs18020270
 
-The guiding question is simple:
+The paper shows how high-spatial, high-spectral, and high-temporal-resolution PlanetScope SuperDove imagery can support nearshore bathymetry when calibrated and validated against multibeam echosounder data. The repository focuses on the reusable workflow logic: feature construction, calibration/validation separation, confidence-band diagnostics, and focal-extrema raster preprocessing.
 
-How do you turn a remote-sensing experiment into a workflow that can be explained, inspected, and reused?
+## At a glance
 
-This repository answers that by focusing on functions and reasoning rather than on a long sequence of opaque scripts.
+| Area | Summary |
+| --- | --- |
+| Study setting | Gulf of Sciacca, southern Sicily, Italy |
+| Research problem | Satellite-derived bathymetry in optically complex shallow coastal water |
+| Satellite source | PlanetScope SuperDove 8-band imagery |
+| Reference data | Multibeam bathymetry used for calibration and validation |
+| Public code focus | R functions for validation diagnostics and focal-extrema preprocessing |
+| Public data policy | No restricted satellite or multibeam rasters are committed |
+| Demo support | Synthetic validation pairs for a local confidence-band check |
 
-The workflow is organized as a clear chain:
+## Why this repository is worth showing
 
-1. start from BOA reflectance layers,
-2. define optical predictors,
-3. calibrate against a depth reference,
-4. validate on held-out samples,
-5. inspect uncertainty,
-6. test an alternative preprocessing branch based on focal-extrema masks and iterative fill operations.
+Many research codebases are difficult to evaluate because the core reasoning is buried inside long project scripts. This repository presents the work as a readable methodological asset:
 
-## Main functions
+- compact functions instead of a script dump,
+- explicit separation between calibration and validation,
+- interpretable comparison of one-band/two-band and one-date/two-date predictors,
+- a focal reflectance extremes operator (FREO) branch that can be compared against the same downstream validation logic,
+- public-safe figures and summary metrics that make the project understandable without exposing restricted geospatial products.
 
-### `ci_band_depth_linear`
+## Best archived validation summaries
 
-File: `src/confidence_band.R`
+The tables below summarize audited public-safe outputs staged from the archived workspace. They are repository-level validation summaries, not a replacement for the full paper.
 
-Purpose:
-- build depth-dependent residual envelopes,
-- summarize model behaviour beyond RMSE alone,
-- estimate bias, slope, and confidence-band width as functions of depth.
+| Branch | Best configuration | R2 | RMSE (m) | MAE (m) |
+| --- | --- | ---: | ---: | ---: |
+| Baseline pipeline | Two-Band / Two-Date | 0.946 | 0.863 | 0.680 |
+| FREO conservative | Two-Band / Two-Date | 0.950 | 0.830 | 0.654 |
 
-Why it matters:
-- it turns validation into a structured diagnostic stage instead of a single score.
+The associated paper reports reliable satellite-derived bathymetry between approximately 5 m and 25 m depth, with about +/-6% error at the 95% confidence interval over sandy substrates.
 
-### `moving_window_extrema`
+For a deeper technical audit, see `docs/validation-audit.md` and `results/confidence_band_audit.csv`. Experimental aggressive FREO rows are kept there, clearly labelled as experimental rather than used as the public headline.
 
-File: `src/freo_mask_extrema.R`
+## Workflow
 
-Purpose:
-- scan raster layers with a moving window,
-- count how often a pixel behaves as a local minimum or maximum,
-- convert a spatial heuristic into a reusable raster operator.
+```mermaid
+flowchart LR
+  A["BOA reflectance layers"] --> B["Optical predictor design"]
+  B --> C["Calibration against multibeam depth"]
+  C --> D["Held-out validation"]
+  D --> E["Depth-dependent confidence bands"]
+  B --> F["FREO focal-extrema masks"]
+  F --> G["Iterative mask fill"]
+  G --> C
+```
 
-Why it matters:
-- this is the most distinctive function in the repository because it adds a spatial decision layer rather than only another regression step.
+The baseline branch compares compact predictor configurations:
 
-### `mask_fill`
+- One-Band / One-Date
+- Two-Band / One-Date
+- One-Band / Two-Date
+- Two-Band / Two-Date
 
-File: `src/freo_mask_fill.R`
+The FREO branch adds a spatial preprocessing hypothesis before the same calibration and validation stages. This keeps branch comparisons interpretable.
 
-Purpose:
-- apply conservative or aggressive replacement masks,
-- iteratively refill targeted cells using neighbour means,
-- generate alternative filtered inputs for downstream calibration.
+## Key functions
 
-Why it matters:
-- it turns the extrema logic into a genuine workflow branch that can be compared empirically.
+| Function | File | What it contributes |
+| --- | --- | --- |
+| `ci_band_depth_linear` | `src/confidence_band.R` | Builds depth-dependent residual envelopes and reports validation diagnostics beyond a single RMSE value. |
+| `moving_window_extrema` | `src/freo_mask_extrema.R` | Counts how often pixels behave as focal minima or maxima across a moving window. |
+| `mask_fill` | `src/freo_mask_fill.R` | Applies conservative/aggressive extrema masks and iteratively refills targeted raster cells. |
 
-## Workflow architecture
+## Figures
 
-The workflow can be read as four stacked layers:
+| Baseline validation | FREO conservative validation |
+| --- | --- |
+| ![Baseline validation](figures/validation_baseline.png) | ![FREO conservative validation](figures/validation_freo_conservative.png) |
 
-1. signal preparation,
-2. feature design,
-3. calibration and validation,
-4. workflow branching.
+| Reflectance vs multibeam |
+| --- |
+| ![Reflectance vs multibeam](figures/reflectance_vs_multibeam.png) |
 
-The baseline branch compares compact optical predictors built from one-band vs two-band and one-date vs two-date combinations.
+## Quick start
 
-The FREO branch adds a preprocessing hypothesis: detect focal extrema, build masks, refill selected cells, and then push the derived layers through the same calibration and validation logic. That makes branch comparisons easier to interpret because the downstream evaluation remains aligned.
-
-## Why this is worth showing
-
-Many geospatial repositories publish either raw scripts or polished figures with too little explanation between them. This project is stronger when presented as a reasoning system:
-
-- a set of explicit transformations,
-- a compact comparison of competing hypotheses,
-- a validation routine,
-- and a small number of reusable functions that carry the distinctive part of the workflow.
-
-That is the angle this repository emphasizes.
-
-## Results, kept compact
-
-The detailed summary tables live in `results/`, but they are intentionally secondary to the function and workflow design.
-
-Two high-level observations are enough on the front page:
-
-- the baseline workflow already performs strongly,
-- the conservative FREO branch improves the best archived validation scores.
-
-## Documentation map
-
-Start here if you want the technical logic quickly:
-
-- `docs/function-index.md`
-- `docs/workflow-architecture.md`
-- `docs/methodology.md`
-- `src/`
-
-## Demo
-
-A small synthetic validation dataset is included for local checks:
-
-- `data/demo/synthetic_validation_pairs.csv`
-- `scripts/demo_confidence_band.R`
-
-Run from the repository root:
+Run the synthetic validation demo from the repository root:
 
 ```r
 source("scripts/demo_confidence_band.R")
 ```
 
+Expected behaviour:
+
+- loads `src/confidence_band.R`,
+- reads `data/demo/synthetic_validation_pairs.csv`,
+- prints the confidence-band summary returned by `ci_band_depth_linear`.
+
+The demo uses synthetic data only. It exists to make the validation utility easy to inspect without publishing restricted rasters or survey data.
+
 ## Repository structure
 
-- `src/`: cleaned workflow functions
-- `docs/`: theory, architecture, and function notes
-- `results/`: compact summary tables
-- `data/demo/`: synthetic example data
-- `scripts/`: simple local entry points
-- `figures/`: supporting visuals
+```text
+.
+|-- data/
+|   |-- demo/              # synthetic public-safe demo data
+|   `-- private/           # local placeholder, ignored except .gitkeep
+|-- assets/                # GitHub social preview and repository visuals
+|-- docs/                  # methodology, workflow notes, CV/GitHub material
+|-- figures/               # public-safe supporting visuals
+|-- results/               # compact audited metric tables
+|-- scripts/               # staging and demo entry points
+|-- src/                   # reusable R functions
+|-- AUTHORS.md
+|-- CITATION.cff
+|-- LICENSE
+`-- README.md
+```
+
+## Documentation map
+
+- `docs/methodology.md` explains the scientific workflow.
+- `docs/workflow-architecture.md` summarizes the baseline and FREO branches.
+- `docs/technical-highlights.md` gives a quick technical review of the signal design, inversion, and validation logic.
+- `docs/original-workflow-map.md` maps the private archived scripts to the public repository.
+- `docs/validation-audit.md` explains headline vs experimental validation results.
+- `docs/function-index.md` maps the reusable functions.
+- `docs/data-governance.md` states what is intentionally excluded from the public repository.
+- `docs/cv-linkedin-material.md` contains ready-to-adapt CV, LinkedIn, and GitHub copy.
+- `docs/github-publishing-guide.md` lists final upload steps.
+
+## Data and reproducibility scope
+
+The repository is intentionally not a full raw-data archive. Restricted satellite imagery, multibeam products, and georeferenced rasters are excluded. The public value is the cleaned workflow logic and the way the research method is communicated.
+
+Use the code and documentation to inspect:
+
+- how the validation diagnostics are structured,
+- how the FREO branch is implemented,
+- how public-safe figures and metrics can support a portfolio-grade research repository.
+
+## Citation
+
+If this workflow is useful, cite the associated paper:
+
+```text
+Nocera, G. A.; Lo Presti, V.; Sulli, A.; Maltese, A. (2026).
+Improving the Accuracy of Optical Satellite-Derived Bathymetry Through High Spatial,
+Spectral, and Temporal Resolutions. Remote Sensing, 18(2), 270.
+https://doi.org/10.3390/rs18020270
+```
+
+The repository itself is released under the MIT License.

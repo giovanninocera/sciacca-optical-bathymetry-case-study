@@ -1,33 +1,41 @@
-﻿# Methodology Overview
+# Methodology Overview
 
-## What this document is for
+## Purpose
 
-This repository should be read as a methodological workflow, not just as a site-specific experiment.
+This repository should be read as a methodological companion to the Sciacca satellite-derived bathymetry study, not as a full raw-data archive.
 
-The point is not only that a bathymetry estimate was produced. The point is that the workflow was structured into explicit reasoning steps that can be inspected:
+The core value is the conversion of a remote-sensing research workflow into explicit, inspectable steps:
 
-- which predictors are constructed,
-- why they are compared,
-- where the spatial preprocessing branch enters,
-- how calibration is separated from validation,
-- how uncertainty is described in a way that remains interpretable.
+- build optical predictors from bottom-of-atmosphere reflectance,
+- compare compact spectral and temporal configurations,
+- calibrate against multibeam depth reference data,
+- validate on held-out samples,
+- describe uncertainty as a depth-dependent profile,
+- test a focal-extrema preprocessing branch under the same downstream evaluation logic.
 
-## Core logic
+## Published-study context
+
+The associated paper studies the Gulf of Sciacca, Sicily, using PlanetScope SuperDove imagery and multibeam echosounder reference data. The paper reports reliable satellite-derived bathymetry between approximately 5 m and 25 m depth, with about +/-6% error at a 95% confidence interval over sandy substrates.
+
+This repository does not republish restricted satellite or multibeam products. Instead, it exposes the reusable parts of the workflow that are appropriate for a public GitHub profile.
+
+## Core workflow
 
 The workflow can be summarized as:
 
-1. start from BOA reflectance data,
+1. start from BOA reflectance layers,
 2. derive candidate optical predictors,
 3. transform predictors into a calibration-friendly space,
 4. fit models against a depth reference,
 5. validate on held-out data,
-6. inspect uncertainty with more structure than a single summary metric.
+6. inspect uncertainty with more structure than a single summary metric,
+7. optionally introduce FREO preprocessing and rerun the same evaluation path.
 
 ## Input assumption
 
-The public-facing workflow starts from multispectral layers that are already available in bottom-of-atmosphere reflectance form.
+The public workflow starts from multispectral layers already available in bottom-of-atmosphere reflectance form.
 
-This repository does not focus on upstream conversion steps such as digital-number scaling, top-of-atmosphere conversion, or atmospheric-correction internals. Those steps are intentionally outside scope here.
+Upstream steps such as digital-number scaling, top-of-atmosphere conversion, atmospheric correction, image screening, and full geospatial co-registration are intentionally outside the public repository scope.
 
 The methodological focus starts one step later:
 
@@ -38,7 +46,7 @@ The methodological focus starts one step later:
 
 ## Candidate predictor design
 
-The workflow deliberately keeps the candidate space small and readable.
+The candidate space is deliberately small and readable.
 
 It compares four compact predictor configurations:
 
@@ -47,27 +55,27 @@ It compares four compact predictor configurations:
 - one band and two dates,
 - two bands and two dates.
 
-This design is useful because it tests two distinct questions at the same time:
+This design tests two practical questions without turning the project into a feature dump:
 
 - does adding spectral information help?
 - does adding temporal aggregation help?
 
-That gives a small but interpretable comparison grid instead of an arbitrary stack of features.
+That gives a compact comparison grid that is easier to explain in a CV, interview, or technical review.
 
 ## Calibration logic
 
-Once the candidate predictors are built, the workflow samples calibration pixels from the reference depth domain and fits compact regression relationships after transformation.
+Calibration samples are drawn from the reference depth domain and used to fit compact predictor-to-depth relationships after transformation.
 
-The design principle here is that calibration should be easy to explain:
+The design principle is transparency:
 
-- select pixels,
-- fit the predictor-to-depth relationship,
-- propagate it back over the full raster domain,
-- compare branches under the same downstream logic.
+- select calibration pixels,
+- fit the predictor-depth relationship,
+- propagate the fitted relationship back over the raster domain,
+- compare all branches with aligned downstream logic.
 
 ## Validation logic
 
-Validation is kept separate from calibration through independent sampling. That matters because it preserves the meaning of the reported scores.
+Validation is kept separate from calibration through independent sampling. That separation preserves the meaning of the reported scores.
 
 The standard summary metrics remain useful:
 
@@ -75,39 +83,40 @@ The standard summary metrics remain useful:
 - RMSE,
 - MAE.
 
-But in this repository they are not the whole story.
+But the repository does not stop there, because a single scalar metric can hide depth-dependent behaviour.
 
 ## Structured uncertainty
 
 The function `ci_band_depth_linear` extends the validation step by fitting residual envelopes across depth.
 
-That changes the interpretation of model quality in an important way:
+That changes the interpretation of model quality:
 
 - not only how wrong the model is on average,
 - but also how uncertainty behaves across the depth range.
 
-This is one of the strongest conceptual pieces in the repository because it turns validation into a profile rather than a single number.
+This is one of the strongest public-facing pieces of the repository because it turns validation into a profile rather than a single number.
 
 ## FREO as a workflow branch
 
-The most distinctive part of the repository is the FREO branch.
+FREO means focal reflectance extremes operator.
 
-Instead of treating the input raster as fixed, it introduces a spatial preprocessing hypothesis:
+The branch introduces a spatial preprocessing hypothesis:
 
 1. identify focal extrema behaviour,
 2. convert that behaviour into masks,
 3. refill targeted cells iteratively,
-4. rebuild the same type of optical predictors,
+4. rebuild optical predictors,
 5. evaluate them under the same calibration and validation framework.
 
-That is a better research structure than simply trying many unrelated variants, because the branch isolates a specific spatial idea while keeping the rest of the workflow comparable.
+This structure is stronger than trying many unrelated variants because it isolates one idea while keeping the evaluation path comparable.
 
-## Why the project is worth showing
+The public repository emphasizes the conservative FREO branch, because its archived metrics are audited and safe to present. Aggressive variants remain implementation options, but should not be presented as headline claims without rechecking the original export path.
 
-The strongest public-facing message is not that one specific site was processed.
+## What to emphasize publicly
 
-The stronger message is:
+For portfolio and CV use, the strongest message is:
 
-- a domain problem was decomposed into reusable functions,
-- alternative preprocessing ideas were made comparable,
-- the workflow exposes reasoning rather than hiding it inside one large script.
+- the project connects remote sensing, coastal geomorphology, and reproducible R workflow design,
+- the code separates scientific reasoning into reusable functions,
+- validation is treated as a diagnostic stage rather than a single score,
+- public materials are prepared with data-governance constraints in mind.

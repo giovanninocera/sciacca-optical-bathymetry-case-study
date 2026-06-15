@@ -1,4 +1,4 @@
-﻿# FREO mask-and-fill utilities.
+# FREO mask-and-fill utilities.
 #
 # This file contains a cleaned version of the archived raster replacement logic.
 # It supports a conservative mode (replace only strongest extrema) and an

@@ -1,16 +1,36 @@
-﻿# Publication Checklist
+# Publication Checklist
 
-## Required before publishing
+## Ready for public GitHub
 
-- Choose a license for the code.
-- Add author metadata.
-- Re-check the aggressive FREO export path before making any public claim about that branch.
-- Confirm that every published figure is safe from inverse reconstruction concerns.
-- Decide whether to include a synthetic or toy raster example.
+- MIT license is present.
+- Author metadata is present in `AUTHORS.md`.
+- Citation metadata is present in `CITATION.cff`.
+- Restricted rasters are excluded by `.gitignore`.
+- Demo data is synthetic and marked as synthetic.
+- Public-safe result tables are compact and documented.
+- README links the repository to the associated Remote Sensing paper.
+- A lightweight GitHub Actions workflow runs the synthetic R demo.
+- Original private workflow scripts are mapped in `docs/original-workflow-map.md`.
+- Extended validation diagnostics are documented in `docs/validation-audit.md`.
 
-## Strongly recommended
+## Final checks before first push
 
-- Add a short project subtitle to the GitHub description.
-- Create a compact repository social preview image.
-- Add one small Python companion script only if it improves discoverability for your target audience.
-- Write a short LinkedIn-ready summary derived from the README.
+- Confirm the GitHub account name and repository URL after creation.
+- Confirm public figures are acceptable for public release.
+- Confirm no new untracked private files exist.
+- Run `git status --short` from the repository root.
+- Run `Rscript -e 'source("scripts/demo_confidence_band.R")'`.
+
+## Claims that are safe to make
+
+- The repository is a public-safe companion to a published optical bathymetry study.
+- The paper reports reliable results between approximately 5 m and 25 m depth with about +/-6% error at the 95% confidence interval over sandy substrates.
+- The repository includes archived public-safe validation summaries for baseline and conservative FREO branches.
+- The repository includes experimental aggressive FREO audit rows, clearly labelled as experimental.
+- The repository demonstrates R geospatial workflow design, validation diagnostics, and focal-extrema raster preprocessing.
+
+## Claims to avoid
+
+- Do not claim full raw-data reproducibility unless restricted PlanetScope and multibeam source products are available.
+- Do not claim aggressive FREO as a headline improvement without rechecking the original export path.
+- Do not imply the method is universally accurate across all depths, water conditions, or substrate types.

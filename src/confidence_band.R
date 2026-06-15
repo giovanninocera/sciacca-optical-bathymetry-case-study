@@ -1,4 +1,4 @@
-﻿# Confidence-band utilities for optical-vs-reference bathymetry validation.
+# Confidence-band utilities for optical-vs-reference bathymetry validation.
 #
 # This file extracts and cleans the most reusable part of the archived
 # validation workflow: depth-dependent residual envelopes and summary metrics.

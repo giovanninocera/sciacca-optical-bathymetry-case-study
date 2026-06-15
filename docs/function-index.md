@@ -1,4 +1,4 @@
-﻿# Function Index
+# Function Index
 
 This repository is intentionally organized around functions rather than around a long sequence of ad hoc scripts.
 

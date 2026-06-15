@@ -1,0 +1,17 @@
+branch,configuration,acc_r2,acc_slope,bias_m,rmse_m,mae_m,mean_half_width_pct,release_role
+Baseline pipeline,One-Band | One-Date,0.9148182,0.9158254,0.0046486,1.0878697,0.8511319,10.127281,public_baseline
+Baseline pipeline,Two-Band | One-Date,0.9334567,0.9348641,0.0034294,0.9615207,0.7507004,8.692100,public_baseline
+Baseline pipeline,One-Band | Two-Date,0.9342702,0.9350601,0.0014034,0.9556100,0.7578670,8.746081,public_baseline
+Baseline pipeline,Two-Band | Two-Date,0.9463549,0.9471165,0.0008763,0.8633054,0.6804022,7.281700,public_baseline
+FREO conservative,One-Band | One-Date,0.9230715,0.9243267,0.0046628,1.0338314,0.8114722,9.640297,public_headline
+FREO conservative,Two-Band | One-Date,0.9382892,0.9395520,0.0032745,0.9259471,0.7236228,8.326739,public_headline
+FREO conservative,One-Band | Two-Date,0.9406776,0.9417158,0.0006588,0.9078426,0.7216246,8.261727,public_headline
+FREO conservative,Two-Band | Two-Date,0.9503992,0.9511109,0.0007784,0.8301252,0.6544443,7.021564,public_headline
+FREO aggressive linear,One-Band | One-Date,0.9405967,0.9420309,0.0042767,0.9084788,0.7129940,8.498571,experimental
+FREO aggressive linear,Two-Band | One-Date,0.9481871,0.9492052,0.0017465,0.8484403,0.6627280,7.637389,experimental
+FREO aggressive linear,One-Band | Two-Date,0.9534991,0.9544528,0.0009515,0.8037704,0.6428938,7.460656,experimental
+FREO aggressive linear,Two-Band | Two-Date,0.9583857,0.9589863,0.0003426,0.7603618,0.6006874,6.423400,experimental
+FREO aggressive poly2,One-Band | One-Date poly2,0.9421836,0.9434217,0.0039132,0.8962570,0.7027393,8.721380,experimental
+FREO aggressive poly2,Two-Band | One-Date poly2,0.9487385,0.9496736,0.0015957,0.8439122,0.6576933,7.743616,experimental
+FREO aggressive poly2,One-Band | Two-Date poly2,0.9574325,0.9586872,0.0013674,0.7690333,0.6177097,7.057193,experimental
+FREO aggressive poly2,Two-Band | Two-Date poly2,0.9659245,0.9668745,0.0007810,0.6880562,0.5502464,5.972924,experimental

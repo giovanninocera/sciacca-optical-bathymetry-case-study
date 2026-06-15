@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use this repository, please cite the associated Remote Sensing paper."
+title: "Sciacca Optical Bathymetry Workflow"
+type: software
+authors:
+  - family-names: Nocera
+    given-names: Giovanni Andrea
+license: MIT
+abstract: "Public-safe R workflow companion for satellite-derived bathymetry in the Gulf of Sciacca, including validation diagnostics, focal-extrema raster preprocessing, synthetic demo data, and archived public summary metrics."
+keywords:
+  - satellite-derived bathymetry
+  - remote sensing
+  - PlanetScope SuperDove
+  - multibeam validation
+  - R
+  - terra
+preferred-citation:
+  type: article
+  title: "Improving the Accuracy of Optical Satellite-Derived Bathymetry Through High Spatial, Spectral, and Temporal Resolutions"
+  authors:
+    - family-names: Nocera
+      given-names: Giovanni Andrea
+    - family-names: Lo Presti
+      given-names: Valeria
+    - family-names: Sulli
+      given-names: Attilio
+    - family-names: Maltese
+      given-names: Antonino
+  year: 2026
+  journal: "Remote Sensing"
+  volume: 18
+  issue: 2
+  doi: 10.3390/rs18020270
+  start: 270

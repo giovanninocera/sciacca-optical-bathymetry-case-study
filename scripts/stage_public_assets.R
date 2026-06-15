@@ -1,4 +1,4 @@
-﻿# Stage public-safe assets from the sibling archived workspace.
+# Stage public-safe assets from the sibling archived workspace.
 #
 # Run this script from the repository root:
 #   source("scripts/stage_public_assets.R")

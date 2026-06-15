@@ -1,4 +1,4 @@
-﻿# Demo Dataset
+# Demo Dataset
 
 `synthetic_validation_pairs.csv` is a synthetic dataset for local code demonstrations.
 

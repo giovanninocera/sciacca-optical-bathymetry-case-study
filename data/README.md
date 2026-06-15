@@ -1,4 +1,4 @@
-﻿# Data Notes
+# Data Notes
 
 This repository contains two data tiers:
 
@@ -6,4 +6,6 @@ This repository contains two data tiers:
 - `data/private/`: local placeholder for non-public experiments only.
 
 The original study rasters are not included.
-Do not commit restricted multibeam or georeferenced satellite products.
+Do not commit restricted multibeam products, PlanetScope imagery, or georeferenced raster intermediates.
+
+For a fuller explanation, see `docs/data-governance.md`.

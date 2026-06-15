@@ -1,4 +1,4 @@
-﻿# Synthetic demonstration for the confidence-band utility.
+# Synthetic demonstration for the confidence-band utility.
 #
 # Run from the repository root:
 #   source("scripts/demo_confidence_band.R")

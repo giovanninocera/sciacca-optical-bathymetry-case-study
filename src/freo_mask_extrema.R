@@ -1,4 +1,4 @@
-﻿# FREO mask generation based on focal minima and maxima.
+# FREO mask generation based on focal minima and maxima.
 #
 # This is a cleaned, stand-alone version of the most distinctive raster logic
 # from the archived workflow. It counts how often a pixel behaves as the local
