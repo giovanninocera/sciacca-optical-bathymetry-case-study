@@ -1,12 +1,12 @@
 branch,configuration,acc_r2,acc_slope,bias_m,rmse_m,mae_m,mean_half_width_pct,release_role
-Baseline pipeline,One-Band | One-Date,0.9148182,0.9158254,0.0046486,1.0878697,0.8511319,10.127281,public_baseline
-Baseline pipeline,Two-Band | One-Date,0.9334567,0.9348641,0.0034294,0.9615207,0.7507004,8.692100,public_baseline
-Baseline pipeline,One-Band | Two-Date,0.9342702,0.9350601,0.0014034,0.9556100,0.7578670,8.746081,public_baseline
-Baseline pipeline,Two-Band | Two-Date,0.9463549,0.9471165,0.0008763,0.8633054,0.6804022,7.281700,public_baseline
-FREO conservative,One-Band | One-Date,0.9230715,0.9243267,0.0046628,1.0338314,0.8114722,9.640297,public_headline
-FREO conservative,Two-Band | One-Date,0.9382892,0.9395520,0.0032745,0.9259471,0.7236228,8.326739,public_headline
-FREO conservative,One-Band | Two-Date,0.9406776,0.9417158,0.0006588,0.9078426,0.7216246,8.261727,public_headline
-FREO conservative,Two-Band | Two-Date,0.9503992,0.9511109,0.0007784,0.8301252,0.6544443,7.021564,public_headline
+Baseline pipeline,One-Band | One-Date,0.9148182,0.9158254,0.0046486,1.0878697,0.8511319,10.127281,baseline
+Baseline pipeline,Two-Band | One-Date,0.9334567,0.9348641,0.0034294,0.9615207,0.7507004,8.692100,baseline
+Baseline pipeline,One-Band | Two-Date,0.9342702,0.9350601,0.0014034,0.9556100,0.7578670,8.746081,baseline
+Baseline pipeline,Two-Band | Two-Date,0.9463549,0.9471165,0.0008763,0.8633054,0.6804022,7.281700,baseline
+FREO conservative,One-Band | One-Date,0.9230715,0.9243267,0.0046628,1.0338314,0.8114722,9.640297,headline
+FREO conservative,Two-Band | One-Date,0.9382892,0.9395520,0.0032745,0.9259471,0.7236228,8.326739,headline
+FREO conservative,One-Band | Two-Date,0.9406776,0.9417158,0.0006588,0.9078426,0.7216246,8.261727,headline
+FREO conservative,Two-Band | Two-Date,0.9503992,0.9511109,0.0007784,0.8301252,0.6544443,7.021564,headline
 FREO aggressive linear,One-Band | One-Date,0.9405967,0.9420309,0.0042767,0.9084788,0.7129940,8.498571,experimental
 FREO aggressive linear,Two-Band | One-Date,0.9481871,0.9492052,0.0017465,0.8484403,0.6627280,7.637389,experimental
 FREO aggressive linear,One-Band | Two-Date,0.9534991,0.9544528,0.0009515,0.8037704,0.6428938,7.460656,experimental

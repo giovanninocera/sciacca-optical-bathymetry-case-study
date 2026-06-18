@@ -4,7 +4,7 @@
 
 The repository is best understood as a workflow architecture rather than as a single model.
 
-The central design choice is to keep the downstream evaluation stable while varying the upstream feature construction and preprocessing logic. That makes comparisons easier to interpret and easier to defend publicly.
+The central design choice is to keep the downstream evaluation stable while varying the upstream feature construction and preprocessing logic. That makes comparisons easier to interpret.
 
 ## Baseline branch
 
@@ -36,16 +36,16 @@ The FREO branch adds a spatial preprocessing stage before calibration:
 
 This matters because the branch is not a different evaluation framework. It is a preprocessing hypothesis tested inside the same evaluation framework.
 
-## Public-safe architecture
+## Repository architecture
 
-The public repository intentionally exposes the reusable layers and excludes restricted source products.
+The repository exposes the reusable layers and excludes restricted source products.
 
-| Layer | Public artifact |
+| Layer | Repository artifact |
 | --- | --- |
 | Workflow explanation | `README.md`, `docs/methodology.md` |
-| Validation diagnostics | `src/confidence_band.R`, synthetic demo data |
+| Validation diagnostics | `src/confidence_band.R`, synthetic sample data |
 | FREO preprocessing logic | `src/freo_mask_extrema.R`, `src/freo_mask_fill.R` |
-| Archived public summaries | `results/*.csv`, `figures/*.png` |
+| Archived summaries | `results/*.csv`, `figures/*.png` |
 | Data governance | `data/README.md`, `docs/data-governance.md` |
 
 ## Why the architecture matters
@@ -55,7 +55,7 @@ This structure does four useful things:
 - isolates where the methodological novelty lives,
 - keeps branch comparisons honest,
 - makes the code easier to explain in terms of reusable functions,
-- lets the repository function as a portfolio artifact without leaking restricted geospatial data.
+- keeps restricted geospatial data outside the repository.
 
 ## Practical reading order
 

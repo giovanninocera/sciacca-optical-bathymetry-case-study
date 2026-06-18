@@ -1,10 +1,10 @@
 # Technical Highlights
 
-This page is meant for a quick technical review of the repository.
+This note summarizes the main technical choices in the workflow.
 
 ## Remote-sensing signal design
 
-The workflow starts from PlanetScope SuperDove 8-band imagery. The public repository emphasizes the bands that survived the archived predictor selection:
+The workflow starts from PlanetScope SuperDove 8-band imagery. The repository emphasizes the bands that survived the archived predictor selection:
 
 - Green I,
 - Green,
@@ -12,7 +12,7 @@ The workflow starts from PlanetScope SuperDove 8-band imagery. The public reposi
 - two-band averaging,
 - two-date averaging.
 
-The final public comparison grid stays intentionally compact:
+The final comparison grid stays intentionally compact:
 
 | Predictor family | Question tested |
 | --- | --- |
@@ -31,7 +31,7 @@ LN = -log(R - R_inf)
 
 where `R_inf` is estimated per predictor layer from the minimum valid reflectance with a small offset.
 
-This is useful publicly because it keeps the model explainable: reflectance is not fed into an opaque black-box model; it is transformed, calibrated against multibeam depth, and validated on held-out samples.
+This keeps the model explainable: reflectance is not fed into an opaque black-box model; it is transformed, calibrated against multibeam depth, and validated on held-out samples.
 
 ## Calibration and validation discipline
 
@@ -40,7 +40,7 @@ The archived workflow uses separate sampling seeds for calibration and validatio
 - calibration seed: `888`,
 - validation seed: `123`.
 
-That separation is one of the strongest points to mention in a portfolio context because it shows that validation was treated as an independent diagnostic stage.
+That separation keeps validation as an independent diagnostic stage.
 
 ## Confidence-band diagnostics
 
@@ -59,7 +59,7 @@ FREO stands for focal reflectance extremes operator.
 
 The idea is to identify pixels that repeatedly behave as local reflectance minima or maxima within a moving window. These pixels become mask candidates. The workflow can then replace targeted cells through iterative neighbor-mean filling and rerun the same calibration/validation logic.
 
-The public repository keeps two cleaned functions:
+The repository keeps two cleaned functions:
 
 - `moving_window_extrema`,
 - `mask_fill`.

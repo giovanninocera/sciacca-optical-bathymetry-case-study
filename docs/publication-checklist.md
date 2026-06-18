@@ -1,33 +1,31 @@
-# Publication Checklist
+# Repository Checklist
 
-## Ready for public GitHub
+## Included checks
 
 - MIT license is present.
 - Author metadata is present in `AUTHORS.md`.
 - Citation metadata is present in `CITATION.cff`.
 - Restricted rasters are excluded by `.gitignore`.
-- Demo data is synthetic and marked as synthetic.
-- Public-safe result tables are compact and documented.
+- Sample data are synthetic and marked as synthetic.
+- Result tables are compact and documented.
 - README links the repository to the associated Remote Sensing paper.
-- A lightweight GitHub Actions workflow runs the synthetic R demo.
+- A lightweight GitHub Actions workflow runs the synthetic R check.
 - Original private workflow scripts are mapped in `docs/original-workflow-map.md`.
 - Extended validation diagnostics are documented in `docs/validation-audit.md`.
 
-## Final checks before first push
+## Checks before adding new files
 
-- Confirm the GitHub account name and repository URL after creation.
-- Confirm public figures are acceptable for public release.
+- Confirm figures are acceptable for repository release.
 - Confirm no new untracked private files exist.
 - Run `git status --short` from the repository root.
-- Run `Rscript -e 'source("scripts/demo_confidence_band.R")'`.
+- Run `Rscript -e 'source("scripts/run_confidence_band_check.R")'`.
 
-## Claims that are safe to make
+## Method statements
 
-- The repository is a public-safe companion to a published optical bathymetry study.
 - The paper reports reliable results between approximately 5 m and 25 m depth with about +/-6% error at the 95% confidence interval over sandy substrates.
-- The repository includes archived public-safe validation summaries for baseline and conservative FREO branches.
+- The repository includes archived validation summaries for baseline and conservative FREO branches.
 - The repository includes experimental aggressive FREO audit rows, clearly labelled as experimental.
-- The repository demonstrates R geospatial workflow design, validation diagnostics, and focal-extrema raster preprocessing.
+- The repository includes R geospatial workflow design, validation diagnostics, and focal-extrema raster preprocessing.
 
 ## Claims to avoid
 

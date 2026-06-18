@@ -16,13 +16,13 @@ These files are not meant to be a complete turn-key package. They surface the mo
 | `freo_mask_extrema.R` | `moving_window_extrema` | `terra` | Counts focal minima/maxima behaviour across raster windows. |
 | `freo_mask_fill.R` | `mask_fill` | `terra` | Applies extrema masks and iteratively fills targeted cells. |
 
-## Public positioning
+## Scope
 
-The goal is to make the workflow logic readable and discussable, not to dump every historical script into the public-facing repository.
+The goal is to make the workflow logic readable and discussable, not to dump every historical script into the repository.
 
-For a CV or GitHub profile, this folder demonstrates:
+This folder keeps three reusable parts of the workflow separate from project-specific data:
 
 - function-oriented R workflow design,
 - geospatial raster processing,
 - validation diagnostics,
-- separation between reusable logic and private project-specific data.
+- separation between reusable logic and restricted project-specific data.

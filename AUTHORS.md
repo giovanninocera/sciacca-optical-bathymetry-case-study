@@ -10,6 +10,6 @@ Nocera, G. A.; Lo Presti, V.; Sulli, A.; Maltese, A. (2026). "Improving the Accu
 
 ## Notes
 
-This repository is a public-safe workflow companion. It does not redistribute restricted PlanetScope imagery, multibeam bathymetry products, or full private working data.
+This repository is a workflow companion. It does not redistribute restricted PlanetScope imagery, multibeam bathymetry products, or full private working data.
 
-If author names, affiliations, or repository ownership need to match a specific GitHub account, update this file together with `LICENSE` and `CITATION.cff` before public release.
+If author names, affiliations, or repository ownership change, update this file together with `LICENSE` and `CITATION.cff`.

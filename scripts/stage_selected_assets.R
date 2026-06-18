@@ -1,7 +1,7 @@
-# Stage public-safe assets from the sibling archived workspace.
+# Stage selected assets from the sibling archived workspace.
 #
 # Run this script from the repository root:
-#   source("scripts/stage_public_assets.R")
+#   source("scripts/stage_selected_assets.R")
 
 repo_root <- normalizePath('.', winslash = '/', mustWork = TRUE)
 archive_root <- normalizePath(file.path(repo_root, '..', 'SCIACCA'), winslash = '/', mustWork = TRUE)
@@ -73,4 +73,4 @@ utils::write.csv(
   row.names = FALSE
 )
 
-message('Public-safe assets staged successfully.')
+message('Selected assets staged successfully.')

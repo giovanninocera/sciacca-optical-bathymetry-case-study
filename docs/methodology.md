@@ -17,7 +17,7 @@ The core value is the conversion of a remote-sensing research workflow into expl
 
 The associated paper studies the Gulf of Sciacca, Sicily, using PlanetScope SuperDove imagery and multibeam echosounder reference data. The paper reports reliable satellite-derived bathymetry between approximately 5 m and 25 m depth, with about +/-6% error at a 95% confidence interval over sandy substrates.
 
-This repository does not republish restricted satellite or multibeam products. Instead, it exposes the reusable parts of the workflow that are appropriate for a public GitHub profile.
+This repository does not republish restricted satellite or multibeam products. Instead, it exposes the reusable parts of the workflow while keeping source-data access separate.
 
 ## Core workflow
 
@@ -33,9 +33,9 @@ The workflow can be summarized as:
 
 ## Input assumption
 
-The public workflow starts from multispectral layers already available in bottom-of-atmosphere reflectance form.
+The workflow starts from multispectral layers already available in bottom-of-atmosphere reflectance form.
 
-Upstream steps such as digital-number scaling, top-of-atmosphere conversion, atmospheric correction, image screening, and full geospatial co-registration are intentionally outside the public repository scope.
+Upstream steps such as digital-number scaling, top-of-atmosphere conversion, atmospheric correction, image screening, and full geospatial co-registration are intentionally outside the repository scope.
 
 The methodological focus starts one step later:
 
@@ -60,7 +60,7 @@ This design tests two practical questions without turning the project into a fea
 - does adding spectral information help?
 - does adding temporal aggregation help?
 
-That gives a compact comparison grid that is easier to explain in a CV, interview, or technical review.
+That gives a compact comparison grid where spectral and temporal effects can be interpreted without inflating the feature space.
 
 ## Calibration logic
 
@@ -94,7 +94,7 @@ That changes the interpretation of model quality:
 - not only how wrong the model is on average,
 - but also how uncertainty behaves across the depth range.
 
-This is one of the strongest public-facing pieces of the repository because it turns validation into a profile rather than a single number.
+This turns validation into a profile rather than a single number.
 
 ## FREO as a workflow branch
 
@@ -110,13 +110,11 @@ The branch introduces a spatial preprocessing hypothesis:
 
 This structure is stronger than trying many unrelated variants because it isolates one idea while keeping the evaluation path comparable.
 
-The public repository emphasizes the conservative FREO branch, because its archived metrics are audited and safe to present. Aggressive variants remain implementation options, but should not be presented as headline claims without rechecking the original export path.
+The repository emphasizes the conservative FREO branch because its archived metrics are audited. Aggressive variants remain implementation options, but should not be presented as headline claims without rechecking the original export path.
 
-## What to emphasize publicly
-
-For portfolio and CV use, the strongest message is:
+## Methodological notes
 
 - the project connects remote sensing, coastal geomorphology, and reproducible R workflow design,
 - the code separates scientific reasoning into reusable functions,
 - validation is treated as a diagnostic stage rather than a single score,
-- public materials are prepared with data-governance constraints in mind.
+- repository materials are prepared with data-governance constraints in mind.

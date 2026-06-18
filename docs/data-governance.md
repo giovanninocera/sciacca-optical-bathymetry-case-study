@@ -1,16 +1,16 @@
 # Data Governance
 
-## Public scope
+## Repository scope
 
-This repository is intentionally public-safe rather than raw-data complete.
+This repository is a method companion rather than a raw-data archive.
 
 It includes:
 
 - cleaned R method code,
-- synthetic demo data,
+- synthetic sample data,
 - compact result summaries,
 - aggregate validation audit tables derived from private validation rasters,
-- public-safe figures,
+- selected figures,
 - documentation explaining the workflow and its limits.
 
 It excludes:
@@ -25,17 +25,17 @@ It excludes:
 
 The associated study depends on satellite imagery and multibeam survey products that may be governed by licensing, access, collaboration, or publication constraints.
 
-Publishing a GitHub repository for CV/portfolio purposes does not require redistributing those source products. The useful public contribution is the workflow logic, not unrestricted access to the original data.
+The useful contribution is the workflow logic, not unrestricted access to the original data.
 
-## Public demo data
+## Synthetic sample data
 
-`data/demo/synthetic_validation_pairs.csv` is artificial.
+`data/sample/synthetic_validation_pairs.csv` is artificial.
 
 It is shaped to exercise the confidence-band utility, but it is not exported from the real Sciacca survey and should not be cited as scientific evidence.
 
 ## Private workspace convention
 
-Use `data/private/` only for local, non-public experiments. The folder is ignored except for `.gitkeep`.
+Use `data/private/` only for local restricted experiments. The folder is ignored except for `.gitkeep`.
 
 The `.gitignore` also excludes common raster formats such as:
 
@@ -51,8 +51,8 @@ Ask three questions:
 
 1. Does this file contain restricted source data?
 2. Could this file enable inverse reconstruction of restricted raster products?
-3. Is this file necessary for understanding the public method?
+3. Is this file necessary for understanding the method?
 
-If the answer to the first or second question is yes, do not commit it. If the answer to the third question is no, keep it out of the public repository.
+If the answer to the first or second question is yes, do not commit it. If the answer to the third question is no, keep it out of the repository.
 
 Aggregate metrics are acceptable when they do not expose source raster values or enable spatial reconstruction.

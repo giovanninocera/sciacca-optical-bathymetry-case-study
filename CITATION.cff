@@ -6,7 +6,7 @@ authors:
   - family-names: Nocera
     given-names: Giovanni Andrea
 license: MIT
-abstract: "Public-safe R workflow companion for satellite-derived bathymetry in the Gulf of Sciacca, including validation diagnostics, focal-extrema raster preprocessing, synthetic demo data, and archived public summary metrics."
+abstract: "R workflow companion for satellite-derived bathymetry in the Gulf of Sciacca, including validation diagnostics, focal-extrema raster preprocessing, synthetic sample data, and archived summary metrics."
 keywords:
   - satellite-derived bathymetry
   - remote sensing

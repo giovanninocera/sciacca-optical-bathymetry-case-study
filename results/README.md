@@ -11,7 +11,7 @@ The tables in this folder are intentionally compact. Their role is to support th
 | `audited_summary.csv` | Compact best-configuration comparison used in the README. |
 | `confidence_band_audit.csv` | Extended archived confidence-band diagnostics, including experimental branches. |
 
-## Best public-safe summary
+## Best archived summary
 
 | Branch | Best configuration | R2 | RMSE (m) | MAE (m) |
 | --- | --- | ---: | ---: | ---: |
@@ -25,6 +25,6 @@ Use these outputs to answer two questions:
 - does the baseline workflow behave credibly?
 - does the conservative FREO branch improve the archived validation summary?
 
-The results should be presented as archived public-safe repository summaries. For the full scientific claims, cite the associated Remote Sensing paper.
+The results are archived repository summaries. For the full scientific claims, cite the associated Remote Sensing paper.
 
 For branch-level interpretation, see `docs/validation-audit.md`.

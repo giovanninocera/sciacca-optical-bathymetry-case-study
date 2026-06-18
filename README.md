@@ -3,7 +3,7 @@
 ![R workflow](https://img.shields.io/badge/R-workflow-276DC3)
 ![Remote sensing](https://img.shields.io/badge/domain-remote%20sensing-0E7C61)
 ![License: MIT](https://img.shields.io/badge/license-MIT-black)
-![Demo data](https://img.shields.io/badge/data-synthetic%20demo-lightgrey)
+![Data policy](https://img.shields.io/badge/data-restricted%20sources%20excluded-lightgrey)
 
 Function-driven companion repository for a satellite-derived bathymetry study in the Gulf of Sciacca, Sicily.
 
@@ -21,23 +21,23 @@ The paper shows how high-spatial, high-spectral, and high-temporal-resolution Pl
 | Research problem | Satellite-derived bathymetry in optically complex shallow coastal water |
 | Satellite source | PlanetScope SuperDove 8-band imagery |
 | Reference data | Multibeam bathymetry used for calibration and validation |
-| Public code focus | R functions for validation diagnostics and focal-extrema preprocessing |
-| Public data policy | No restricted satellite or multibeam rasters are committed |
-| Demo support | Synthetic validation pairs for a local confidence-band check |
+| Code focus | R functions for validation diagnostics and focal-extrema preprocessing |
+| Data policy | No restricted satellite or multibeam rasters are committed |
+| Included sample data | Synthetic validation pairs for local function checks |
 
-## Why this repository is worth showing
+## Design
 
-Many research codebases are difficult to evaluate because the core reasoning is buried inside long project scripts. This repository presents the work as a readable methodological asset:
+The repository separates reusable workflow logic from restricted source data:
 
 - compact functions instead of a script dump,
 - explicit separation between calibration and validation,
 - interpretable comparison of one-band/two-band and one-date/two-date predictors,
 - a focal reflectance extremes operator (FREO) branch that can be compared against the same downstream validation logic,
-- public-safe figures and summary metrics that make the project understandable without exposing restricted geospatial products.
+- summary figures and metrics without redistributing restricted geospatial products.
 
 ## Best archived validation summaries
 
-The tables below summarize audited public-safe outputs staged from the archived workspace. They are repository-level validation summaries, not a replacement for the full paper.
+The tables below summarize archived validation outputs staged from the research workspace. They are repository-level validation summaries, not a replacement for the full paper.
 
 | Branch | Best configuration | R2 | RMSE (m) | MAE (m) |
 | --- | --- | ---: | ---: | ---: |
@@ -46,7 +46,7 @@ The tables below summarize audited public-safe outputs staged from the archived 
 
 The associated paper reports reliable satellite-derived bathymetry between approximately 5 m and 25 m depth, with about +/-6% error at the 95% confidence interval over sandy substrates.
 
-For a deeper technical audit, see `docs/validation-audit.md` and `results/confidence_band_audit.csv`. Experimental aggressive FREO rows are kept there, clearly labelled as experimental rather than used as the public headline.
+For a deeper technical audit, see `docs/validation-audit.md` and `results/confidence_band_audit.csv`. Experimental aggressive FREO rows are kept there, clearly labelled as experimental rather than used as the headline.
 
 ## Workflow
 
@@ -90,32 +90,32 @@ The FREO branch adds a spatial preprocessing hypothesis before the same calibrat
 
 ## Quick start
 
-Run the synthetic validation demo from the repository root:
+Run the synthetic validation check from the repository root:
 
 ```r
-source("scripts/demo_confidence_band.R")
+source("scripts/run_confidence_band_check.R")
 ```
 
 Expected behaviour:
 
 - loads `src/confidence_band.R`,
-- reads `data/demo/synthetic_validation_pairs.csv`,
+- reads `data/sample/synthetic_validation_pairs.csv`,
 - prints the confidence-band summary returned by `ci_band_depth_linear`.
 
-The demo uses synthetic data only. It exists to make the validation utility easy to inspect without publishing restricted rasters or survey data.
+The included sample data are synthetic and are used only to exercise the validation utility without publishing restricted rasters or survey data.
 
 ## Repository structure
 
 ```text
 .
 |-- data/
-|   |-- demo/              # synthetic public-safe demo data
+|   |-- sample/            # synthetic sample data
 |   `-- private/           # local placeholder, ignored except .gitkeep
-|-- assets/                # GitHub social preview and repository visuals
-|-- docs/                  # methodology, workflow notes, CV/GitHub material
-|-- figures/               # public-safe supporting visuals
-|-- results/               # compact audited metric tables
-|-- scripts/               # staging and demo entry points
+|-- assets/                # repository social image and visuals
+|-- docs/                  # methodology and workflow notes
+|-- figures/               # supporting visuals
+|-- results/               # compact metric tables
+|-- scripts/               # staging and run entry points
 |-- src/                   # reusable R functions
 |-- AUTHORS.md
 |-- CITATION.cff
@@ -127,23 +127,21 @@ The demo uses synthetic data only. It exists to make the validation utility easy
 
 - `docs/methodology.md` explains the scientific workflow.
 - `docs/workflow-architecture.md` summarizes the baseline and FREO branches.
-- `docs/technical-highlights.md` gives a quick technical review of the signal design, inversion, and validation logic.
-- `docs/original-workflow-map.md` maps the private archived scripts to the public repository.
+- `docs/technical-highlights.md` summarizes the signal design, inversion, and validation logic.
+- `docs/original-workflow-map.md` maps the archived scripts to this repository.
 - `docs/validation-audit.md` explains headline vs experimental validation results.
 - `docs/function-index.md` maps the reusable functions.
-- `docs/data-governance.md` states what is intentionally excluded from the public repository.
-- `docs/cv-linkedin-material.md` contains ready-to-adapt CV, LinkedIn, and GitHub copy.
-- `docs/github-publishing-guide.md` lists final upload steps.
+- `docs/data-governance.md` states what is intentionally excluded from the repository.
 
 ## Data and reproducibility scope
 
-The repository is intentionally not a full raw-data archive. Restricted satellite imagery, multibeam products, and georeferenced rasters are excluded. The public value is the cleaned workflow logic and the way the research method is communicated.
+The repository is intentionally not a full raw-data archive. Restricted satellite imagery, multibeam products, and georeferenced rasters are excluded. The useful material here is the cleaned workflow logic, compact validation summaries, and documentation of the method.
 
 Use the code and documentation to inspect:
 
 - how the validation diagnostics are structured,
 - how the FREO branch is implemented,
-- how public-safe figures and metrics can support a portfolio-grade research repository.
+- how compact figures and metrics describe the branch comparisons.
 
 ## Citation
 
