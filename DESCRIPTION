@@ -1,0 +1,22 @@
+Package: sciaccaOpticalBathymetryWorkflow
+Type: Project
+Title: Sciacca Optical Bathymetry Workflow
+Version: 1.0.0
+Authors@R: c(
+    person("Giovanni Andrea", "Nocera", role = c("aut", "cre"))
+  )
+Description: Companion workflow for a satellite-derived bathymetry study in
+    the Gulf of Sciacca. The public repository contains reusable R validation
+    utilities, focal-extrema preprocessing functions, synthetic sample data,
+    archived summary metrics, and documentation. Restricted satellite imagery,
+    multibeam products, and georeferenced research rasters are intentionally
+    excluded.
+License: MIT
+Encoding: UTF-8
+Depends:
+    R (>= 4.1)
+Imports:
+    stats,
+    utils
+Suggests:
+    terra

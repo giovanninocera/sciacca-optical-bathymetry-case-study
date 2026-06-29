@@ -25,6 +25,14 @@ The paper shows how high-spatial, high-spectral, and high-temporal-resolution Pl
 | Data policy | No restricted satellite or multibeam rasters are committed |
 | Included sample data | Synthetic validation pairs for local function checks |
 
+## What this repository proves
+
+- Domain link to a peer-reviewed satellite-derived bathymetry study.
+- Clean separation between public workflow logic and restricted source data.
+- Reusable validation diagnostics instead of a one-off script dump.
+- Explicit comparison path for baseline and FREO preprocessing branches.
+- Lightweight checks that exercise the public validation utility and repository contract.
+
 ## Design
 
 The repository separates reusable workflow logic from restricted source data:
@@ -94,6 +102,12 @@ Run the synthetic validation check from the repository root:
 
 ```r
 source("scripts/run_confidence_band_check.R")
+```
+
+Run the repository-level public checks:
+
+```bash
+Rscript scripts/run_repository_checks.R
 ```
 
 Expected behaviour:
