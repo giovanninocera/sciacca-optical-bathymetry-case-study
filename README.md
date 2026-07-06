@@ -1,5 +1,6 @@
 # Sciacca Optical Bathymetry Workflow
 
+[![DOI](https://img.shields.io/badge/DOI-10.3390%2Frs18020270-blue)](https://doi.org/10.3390/rs18020270)
 ![R workflow](https://img.shields.io/badge/R-workflow-276DC3)
 ![Remote sensing](https://img.shields.io/badge/domain-remote%20sensing-0E7C61)
 ![License: MIT](https://img.shields.io/badge/license-MIT-black)
